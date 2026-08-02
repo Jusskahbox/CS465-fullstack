@@ -1,0 +1,4 @@
+node_modules/
+.vs/
+.env
+npm-debug.log*
