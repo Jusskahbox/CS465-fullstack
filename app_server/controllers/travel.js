@@ -1,16 +1,27 @@
 /* GET Travel page */
 
-const fs = require('fs');
+const travel = async (req, res, next) => {
+    try {
+        const apiUrl = `${req.protocol}://${req.get('host')}/api/trips`;
 
-const trips = JSON.parse(
-    fs.readFileSync('./data/trips.json', 'utf8')
-);
+        const response = await fetch(apiUrl);
 
-const travel = (req, res) => {
-    res.render('travel', {
-        title: 'Travlr Getaways',
-        trips
-    });
+        if (!response.ok) {
+            throw new Error(
+                `API request failed with status ${response.status}`
+            );
+        }
+
+        const trips = await response.json();
+
+        res.render('travel', {
+            title: 'Travlr Getaways',
+            trips
+        });
+    } catch (err) {
+        console.error('Error retrieving trips from API:', err);
+        next(err);
+    }
 };
 
 module.exports = {
