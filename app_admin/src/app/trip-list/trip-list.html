@@ -1,0 +1,14 @@
+<div class="container">
+  <h1>Travlr Getaways</h1>
+
+  <p>
+    <button type="button" routerLink="/add-trip">
+      Add Trip
+    </button>
+  </p>
+
+  <app-trip-card
+    *ngFor="let trip of trips"
+    bind-trip="trip">
+  </app-trip-card>
+</div>

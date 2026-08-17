@@ -1,0 +1,19 @@
+<div class="card mb-4">
+  <div class="card-body">
+    <h2>{{ trip.name }}</h2>
+
+    <p>
+      <strong>Code:</strong> {{ trip.code }}<br />
+      <strong>Length:</strong> {{ trip.length }}<br />
+      <strong>Start:</strong> {{ trip.start | date }}<br />
+      <strong>Resort:</strong> {{ trip.resort }}<br />
+      <strong>Price:</strong> {{ trip.perPerson }}
+    </p>
+
+    <p>{{ trip.description }}</p>
+
+    <a bind-routerLink="['/edit-trip', trip.code]">
+      Edit Trip
+    </a>
+  </div>
+</div>

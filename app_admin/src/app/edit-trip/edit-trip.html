@@ -1,0 +1,67 @@
+<div *ngIf="trip">
+  <h1>Edit Trip</h1>
+
+  <p>
+    <label for="name"><strong>Name:</strong></label><br />
+    <input
+      id="name"
+      type="text"
+      [value]="trip.name"
+      (input)="trip.name = $any($event.target).value" />
+  </p>
+
+  <p>
+    <label for="code"><strong>Code:</strong></label><br />
+    <input
+      id="code"
+      type="text"
+      [value]="trip.code"
+      readonly />
+  </p>
+
+  <p>
+    <label for="length"><strong>Length:</strong></label><br />
+    <input
+      id="length"
+      type="text"
+      [value]="trip.length"
+      (input)="trip.length = $any($event.target).value" />
+  </p>
+
+  <p>
+    <label for="resort"><strong>Resort:</strong></label><br />
+    <input
+      id="resort"
+      type="text"
+      [value]="trip.resort"
+      (input)="trip.resort = $any($event.target).value" />
+  </p>
+
+  <p>
+    <label for="perPerson"><strong>Price:</strong></label><br />
+    <input
+      id="perPerson"
+      type="text"
+      [value]="trip.perPerson"
+      (input)="trip.perPerson = $any($event.target).value" />
+  </p>
+
+  <p>
+    <label for="description"><strong>Description:</strong></label><br />
+    <textarea
+      id="description"
+      rows="5"
+      cols="50"
+      [value]="trip.description"
+      (input)="trip.description = $any($event.target).value">
+    </textarea>
+  </p>
+
+  <button type="button" (click)="saveTrip()">
+    Update Trip
+  </button>
+
+  <button type="button" routerLink="/">
+    Cancel
+  </button>
+</div>
