@@ -8,7 +8,6 @@ import { Authentication } from '../services/authentication';
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
-
   email = '';
   password = '';
   errorMessage = '';

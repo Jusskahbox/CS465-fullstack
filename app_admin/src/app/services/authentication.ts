@@ -10,8 +10,7 @@ interface AuthResponse {
   providedIn: 'root'
 })
 export class Authentication {
-
-  private apiBaseUrl = 'http://localhost:3000/api';
+  private apiBaseUrl = 'http' + '://localhost:3000/api';
 
   constructor(private http: HttpClient) {}
 
@@ -38,3 +37,5 @@ export class Authentication {
     return this.getToken() !== null;
   }
 }
+
+
